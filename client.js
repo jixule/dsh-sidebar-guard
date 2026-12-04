@@ -277,6 +277,18 @@ window.__ModuleLoader__.load({
           })
           let payload = null
           try { payload = await response.json() } catch { payload = null }
+          if (payload !== null && payload.pending === true) {
+            closeDialog()
+            if (runtimeCtx !== undefined && runtimeCtx.contextMenus !== undefined && typeof runtimeCtx.contextMenus.notify === 'function') {
+              runtimeCtx.contextMenus.notify(
+                typeof payload.message === 'string'
+                  ? payload.message
+                  : '该对话正在本次运行中打开，已登记为待删除；重启应用后将自动彻底删除。',
+                true,
+              )
+            }
+            return
+          }
           if (!response.ok || payload === null || payload.ok !== true) {
             const message = payload !== null && typeof payload.error === 'string'
               ? payload.error

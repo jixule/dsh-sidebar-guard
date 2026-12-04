@@ -1,6 +1,6 @@
 {
   "name": "dsh-sidebar-guard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Sidebar Guard: lock workspaces to prevent accidental deletion, and permanently delete a conversation with a confirmation dialog.",
   "license": "MIT",
   "author": "jixule",
