@@ -7,6 +7,12 @@
 
 A DeepSeek Harness sidebar guardrail: lock workspaces to prevent accidental deletion, and permanently delete a conversation behind a confirmation dialog.
 
+## 界面预览
+
+| 工作区 · 未锁定 | 工作区 · 已锁定 | 对话 · 彻底删除 |
+| --- | --- | --- |
+| ![工作区未锁定：删除工作区可用](docs/images/workspace-unlocked-menu.png) | ![工作区已锁定：删除工作区变灰](docs/images/workspace-locked-menu.png) | ![对话右键菜单中的彻底删除](docs/images/session-delete-menu.png) |
+
 ## 安装
 
 在 DeepSeek Harness 的 **插件 → 添加插件** 中安装本包（或本地目录）。也可通过插件管理器安装 npm 包：
