@@ -6,7 +6,7 @@
 import { rm, stat } from 'node:fs/promises'
 import { dirname, isAbsolute } from 'node:path'
 
-export const inject = ['sessionPersistence', 'sessions']
+export const inject = ['sessionPersistence', 'sessions', 'webServer']
 
 const ROUTE_PATH = '/api/sidebar-guard/delete'
 const MAX_BODY_BYTES = 64 * 1024

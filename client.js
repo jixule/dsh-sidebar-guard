@@ -280,7 +280,9 @@ window.__ModuleLoader__.load({
           if (!response.ok || payload === null || payload.ok !== true) {
             const message = payload !== null && typeof payload.error === 'string'
               ? payload.error
-              : `删除失败（HTTP ${response.status}）`
+              : response.status === 404
+                ? '删除服务不可用（HTTP 404），请重启应用后重试'
+                : `删除失败（HTTP ${response.status}）`
             throw new Error(message)
           }
           closeDialog()
