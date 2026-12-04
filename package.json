@@ -1,0 +1,60 @@
+{
+  "name": "dsh-sidebar-guard",
+  "version": "1.0.0",
+  "description": "Sidebar Guard: lock workspaces to prevent accidental deletion, and permanently delete a conversation with a confirmation dialog.",
+  "license": "MIT",
+  "author": "jixule",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/jixule/dsh-sidebar-guard.git"
+  },
+  "homepage": "https://github.com/jixule/dsh-sidebar-guard",
+  "bugs": {
+    "url": "https://github.com/jixule/dsh-sidebar-guard/issues"
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "sidebar",
+    "workspace-lock",
+    "session-delete"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "dsh": {
+    "bundle": { "patch": "./cordis.patch.yml" },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-context-menu",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-api-session-controller"
+      ]
+    }
+  }
+}

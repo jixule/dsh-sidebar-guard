@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Sidebar Guard",
+    "description": "Sidebar guardrail: lock a workspace (yellow padlock, Delete disabled with a hover hint), and permanently delete a conversation from its context menu behind a second confirmation.",
+    "detail": "docs/DETAIL.md"
+  }
+}
